@@ -41,12 +41,20 @@
       "notas": "2222"
     },
     {
-      "id": 1788102507542,
-      "actividad": "Trotar 🏃‍♂️",
-      "tiempo": 31,
-      "calorias": 200,
-      "fecha": "2026-08-13",
-      "notas": "wqwer"
+      "id": 1788122141077,
+      "actividad": "Sentadilla búlgara 💪",
+      "tiempo": 30,
+      "calorias": 232,
+      "fecha": "2026-08-14",
+      "notas": "dasfsdf"
+    },
+    {
+      "id": 1788122258759,
+      "actividad": "Barras 🎯",
+      "tiempo": 45,
+      "calorias": 500,
+      "fecha": "2026-08-30",
+      "notas": "Prueba en vercel"
     }
   ]
 }
