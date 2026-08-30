@@ -1,0 +1,44 @@
+{
+  "activities": [
+    {
+      "id": 1787866445172,
+      "actividad": "Correr",
+      "tiempo": 30,
+      "calorias": 250,
+      "fecha": "2026-08-27",
+      "notas": "Prueba de conexión"
+    },
+    {
+      "id": 1787866534510,
+      "actividad": "Correr",
+      "tiempo": 30,
+      "calorias": 250,
+      "fecha": "2026-08-27",
+      "notas": "Prueba de conexión"
+    },
+    {
+      "id": 1787866808803,
+      "actividad": "Correr 🏃‍♀️‍➡️",
+      "tiempo": 30,
+      "calorias": 200,
+      "fecha": "2026-08-27",
+      "notas": "no ten[ia agua"
+    },
+    {
+      "id": 1787866828685,
+      "actividad": "Correr 🏃‍♀️‍➡️",
+      "tiempo": 30,
+      "calorias": 200,
+      "fecha": "2026-08-14",
+      "notas": "no hay agua"
+    },
+    {
+      "id": 1788101360774,
+      "actividad": "Barras 🎯",
+      "tiempo": 30,
+      "calorias": 200,
+      "fecha": "2026-08-05",
+      "notas": "2222"
+    }
+  ]
+}
