@@ -88,6 +88,14 @@ npm run dev
 ```
  
 ---
+
+## 🌐 Demo en producción
+
+[https://sport-tracker-psi.vercel.app/](https://sport-tracker-psi.vercel.app/)
+
+> Nota: el historial requiere que el servidor Express esté corriendo localmente en `http://localhost:3000`.
+
+---
  
 ## 👤 Autor
  
