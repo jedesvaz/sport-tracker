@@ -49,7 +49,9 @@ Construir una aplicación Front End con React de forma progresiva, aplicando bue
 - HU-05: eliminar registro
 - Backend con Express + LowDB
 ### Sprint 4 — Estadísticas y despliegue
+### Sprint 4 — Rutas protegidas y despliegue
 - HU-06: resumen de actividades
+- HU-07: protección de rutas con React Router *(nuevo requerimiento agregado al scope)*
 - Despliegue en Vercel
 ---
  
@@ -89,5 +91,4 @@ npm run dev
  
 ## 👤 Autor
  
-**Jesús Daniel Espinoza Vázquez**
 - GitHub: [@jedesvaz](https://github.com/jedesvaz)
