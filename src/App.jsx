@@ -1,61 +1,37 @@
-import { useState, useEffect } from "react";
-import ActivityList from "./components/ActivityList";
-import ActivityForm from "./components/ActivityForm";
-import ActivityHistory from "./components/ActivityHistory";
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import Home from './pages/Home';
+import Registro from './pages/Registro';
+import Historial from './pages/Historial';
+import Login from './pages/Login';
+import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
-  const [selectedActivity, setSelectedActivity] = useState(null);
-  const [records, setRecords] = useState([]);
+    return (
+        <BrowserRouter>
+            <div className="bg-gray-900 min-h-screen">
+                {/* Navbar */}
+                <nav className="flex gap-4 p-6 bg-gray-800">
+                    <h1 className="text-white text-2xl font-bold mr-auto">🏋️ Sport Tracker</h1>
+                    <Link to="/" className="text-white hover:text-blue-400">Inicio</Link>
+                    <Link to="/historial" className="text-white hover:text-blue-400">Historial</Link>
+                </nav>
 
-  const handleSelect = (activity) => {
-    setSelectedActivity(activity);
-  };
-
-  const handleSubmit = async (data) => {
-    // Guarda en el backend y obtiene la actividad con id
-    const res = await fetch("http://localhost:3000/api/activities", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-    const { activity } = await res.json();
-
-    // Guarda en el estado local con el id del backend
-    setRecords([...records, activity]);
-    setSelectedActivity(null);
-  };
-
-  const handleDelete = async (index) => {
-    const activity = records[index];
-    await fetch(`http://localhost:3000/api/activities/${activity.id}`, {
-      method: "DELETE",
-    });
-    setRecords(records.filter((_, i) => i !== index));
-  };
-  useEffect(() => {
-    fetch("http://localhost:3000/api/activities")
-      .then((res) => res.json())
-      .then((data) => setRecords(data));
-  }, []);
-  return (
-    <div className="bg-gray-900 min-h-screen">
-      <h1 className="text-white text-3xl font-bold p-6">🏋️ Sport Tracker</h1>
-
-      {/* Muestra el formulario si hay actividad seleccionada, si no muestra la lista */}
-      {selectedActivity ? (
-        <ActivityForm
-          activity={selectedActivity}
-          onSubmit={handleSubmit}
-          onCancel={() => setSelectedActivity(null)}
-        />
-      ) : (
-        <ActivityList onSelect={handleSelect} />
-      )}
-
-      {/* Historial siempre visible */}
-      <ActivityHistory records={records} onDelete={handleDelete} />
-    </div>
-  );
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/registro" element={<Registro />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route
+                        path="/historial"
+                        element={
+                            <ProtectedRoute>
+                                <Historial />
+                            </ProtectedRoute>
+                        }
+                    />
+                </Routes>
+            </div>
+        </BrowserRouter>
+    );
 }
 
 export default App;
