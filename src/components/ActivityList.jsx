@@ -1,7 +1,6 @@
 // src/components/ActivityList.jsx
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 
-// Actividades iniciales
 const INITIAL_ACTIVITIES = [
     'Correr 🏃‍♀️‍➡️',
     'Trotar 🏃‍♂️',
@@ -15,18 +14,17 @@ function ActivityList({ onSelect }) {
     const [activities, setActivities] = useState(INITIAL_ACTIVITIES);
     const [newActivity, setNewActivity] = useState('');
 
-    const handleAdd = () => {
+    // useCallback evita recrear esta función en cada render
+    const handleAdd = useCallback(() => {
         if (newActivity.trim() !== '') {
-        setActivities([...activities, newActivity]);
-        setNewActivity('');
-    }
-    };
+            setActivities(prev => [...prev, newActivity]);
+            setNewActivity('');
+        }
+    }, [newActivity]);
 
     return (
         <div className="flex flex-col gap-4 p-6">
             <h2 className="text-white text-2xl font-bold">Selecciona una actividad</h2>
-
-            {/* Lista de botones */}
             <div className="flex flex-wrap gap-2">
                 {activities.map((activity, index) => (
                     <button
@@ -38,8 +36,6 @@ function ActivityList({ onSelect }) {
                     </button>
                 ))}
             </div>
-
-            {/* Agregar nueva actividad */}
             <div className="flex gap-2 mt-4">
                 <input
                     type="text"
